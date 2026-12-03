@@ -1,0 +1,482 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Creators — InfluenceBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="49ba3aa7776d0d31===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEC',
+        'light-on-secondary-container': '#920028',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#802A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#920028',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Azeret Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;600&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Geologica:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Sidebar Shell (240px) -->
+    <aside class="w-full lg:w-60 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">
+      <div>
+        <div class="h-16 px-gutter-md flex items-center gap-2.5 border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">InfluenceBridge</span>
+        </div>
+
+        <nav aria-label="Business navigation" class="p-gutter-sm flex lg:flex-col gap-1 overflow-x-auto">
+          <a href="../business-dashboard/BusinessDashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../influencer-discovery/InfluencerDiscovery.html" aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">person_search</span>
+            <span data-design-text-token="label-lg">Discover creators</span>
+          </a>
+          <a href="../business-campaigns/CampaignsManagement.html" class="flex items-center gap-2.5 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Campaigns</span>
+          </a>
+          <a href="../business-requests/BusinessRequests.html" class="flex items-center justify-between gap-2 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Requests</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-sm tabular-nums">5</span>
+          </a>
+          <a href="../business-profile/BusinessProfile.html" class="flex items-center gap-2.5 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">storefront</span>
+            <span data-design-text-token="label-lg">Brand profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex p-gutter-md border-t border-light-outline-variant items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Kalaari Botanicals</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Bengaluru · Verified SMB</p>
+        </div>
+        <a href="../auth-login/LoginAndRolePortal.html" title="Sign out" aria-label="Sign out" class="p-1.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-gutter-md lg:px-gutter-lg bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">Discover creators</h1>
+        <div class="flex items-center gap-2 shrink-0">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="openCompareModal()" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Compare (2)</span>
+          </button>
+          <a href="../business-campaigns/CampaignsManagement.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container whitespace-nowrap shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create campaign</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Search & Filter Toolbar -->
+        <section aria-label="Filter creators" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-5 relative flex items-center">
+              <span class="material-symbols-outlined text-light-outline absolute left-3 pointer-events-none" style="font-size: 18px;" aria-hidden="true">search</span>
+              <input id="creator-search" type="search" oninput="filterCreators()" placeholder="Search by creator name, @handle, city, or niche..." class="w-full pl-9 pr-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <select id="niche-filter" onchange="filterCreators()" aria-label="Filter by niche" class="md:col-span-2 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+              <option value="all">All niches</option>
+              <option value="Skincare">Skincare</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Tech">Tech</option>
+              <option value="Fitness">Fitness</option>
+            </select>
+            <select id="platform-filter" onchange="filterCreators()" aria-label="Filter by platform" class="md:col-span-2 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+              <option value="all">All platforms</option>
+              <option value="Instagram">Instagram</option>
+              <option value="YouTube">YouTube</option>
+            </select>
+            <select id="collab-filter" onchange="filterCreators()" aria-label="Filter by collaboration type" class="md:col-span-3 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface">
+              <option value="all">Paid &amp; Barter</option>
+              <option value="Paid">Paid only</option>
+              <option value="Barter">Open to Barter</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+            <span id="result-count" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Showing 4 verified Indian creators</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Sorted by Engagement Rate (High → Low)</span>
+          </div>
+        </section>
+
+        <!-- Creator Grid -->
+        <section id="creator-grid" aria-label="Creator results" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-niche="Fashion" data-platform="Instagram" data-collab="Paid" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="creator-card bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ML2HpG9qV-OhCG2EjJko_VZp_jfo5Q6QPMqhNkFFj-ChbY5wOQS5dzkO6ZHCr2R17RZdhvsjAbdiWouh8qsmDhMPqrzpj_xDVvQ9lsgqesh1XlpAAkGBk5GU1OmfvDPUIl-WtBR_Xl8eupula-T3TAlou8fn40pane-cORnUuGlcfpHjmxrCgtJF-NDacMe56pBEcCVPki0obACjqTxMbEh6gftAv_ndiy3rflbep0N9cwKNvw" alt="Ananya Verma" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="5d5ee9559c19a196===../../images/creator_ananya.jpg">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Ananya Verma</h2>
+                      <span class="material-symbols-outlined text-light-primary shrink-0" style="font-size: 16px;" title="Verified creator">verified</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">@ananyastyles · Mumbai</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm shrink-0">Paid + Barter</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ethnic &amp; contemporary fashion Reels, festive lookbooks, and D2C brand hauls in Hindi &amp; English.</p>
+              <div class="grid grid-cols-3 gap-2 p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Followers</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">1.4L</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Eng. rate</p><p class="font-mono text-mono-sm text-success tabular-nums">4.8%</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Reel rate</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹12,000</p></div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">photo_camera</span>Instagram</span>
+              <button type="button" onclick="openInviteModal(&#39;Ananya Verma&#39;, &#39;₹12,000&#39;, this)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Send request</button>
+            </footer>
+          </article>
+
+          <article data-niche="Skincare" data-platform="Instagram" data-collab="Barter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="creator-card bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCxVr-rK6wLZgCZo51F96NK_xwZpUJyT6HmqWQChitqc49ZYnclS_u8ghFtWeYlBNSsky7OtI-Ns8mE69Kl2S-w5M1ysNwcBHS-yI5BOtdeBkDyniy72buv2kzgrP7-SFOBnwMJ6A4VJasGUfsR9e9RoMcHzZ4zehoWfngORLOOd-fPRkrA58mSU8QMbDp_dggG3PbWRVo-UBG5-MwoTTBHPoVcAX4yl2tKWlGw34dKUuJa9EL" alt="Meera Nair" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="8cbe94a6cf618502===../../images/creator_meera.jpg">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Meera Nair</h2>
+                      <span class="material-symbols-outlined text-light-primary shrink-0" style="font-size: 16px;" title="Verified creator">verified</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">@meeraglows · Kochi / Delhi</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Barter + Paid</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Ingredient-led skincare routines, clean beauty reviews, and honest AM/PM product breakdowns.</p>
+              <div class="grid grid-cols-3 gap-2 p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Followers</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">86K</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Eng. rate</p><p class="font-mono text-mono-sm text-success tabular-nums">5.4%</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Reel rate</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹7,500</p></div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">photo_camera</span>Instagram</span>
+              <button type="button" onclick="openInviteModal(&#39;Meera Nair&#39;, &#39;₹7,500&#39;, this)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Send request</button>
+            </footer>
+          </article>
+
+          <article data-niche="Tech" data-platform="YouTube" data-collab="Paid" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="creator-card bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA0OgdxWCAgVGliREg4oRoln9ThCp8j09LoTnjdScPQENQXM0aLgl5G6uzPN1sZQeiRP0ujI8L-5_yZWFpWQwKpjDqbj52ol9N1vhTiNPJ7qfcUecfYB9TtHD0hSYtr-SrFkQ6_irenw54gRsw5tZnEvjTqhUs2vhCk3JJN1o6B2p_h8Ko8vJ5dhDUR5yrjgBl_iCYb7laghmu0FdryPS6vqbUaUVL0YDDxV0FvHW18l03gLyM" alt="Rohan Kulkarni" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="2cda76c89671310a===../../images/creator_rohan.jpg">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Rohan Kulkarni</h2>
+                      <span class="material-symbols-outlined text-light-primary shrink-0" style="font-size: 16px;" title="Verified creator">verified</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">@rohanunboxes · Bengaluru</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm shrink-0">Paid</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Budget gadgets, desk setups, and SaaS productivity walkthroughs for Indian students and founders.</p>
+              <div class="grid grid-cols-3 gap-2 p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Subscribers</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">3.2L</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Eng. rate</p><p class="font-mono text-mono-sm text-success tabular-nums">4.1%</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Video rate</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹22,000</p></div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">smart_display</span>YouTube</span>
+              <button type="button" onclick="openInviteModal(&#39;Rohan Kulkarni&#39;, &#39;₹22,000&#39;, this)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Send request</button>
+            </footer>
+          </article>
+
+          <article data-niche="Fitness" data-platform="Instagram" data-collab="Barter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="creator-card bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDooEMBQ2HayaC02njK54BYZxbo7ipIZKWSR8s1gIXFofQL-XRxFTnILD7e2nn3E9szHJrhqA-1qw9OkSnFr1HLQX0DOWL2Fj9YmGjsdjQAYZJkPunNxT0TmNQkQGnjLor5Foz0AwdHp_JhmgoSnwE0aDU1G2UBltCbj4FjL-9Qhe2RrMiG2DjCnA3wh8xdbIkL8nyJdJDO2Ca81SBdSBqa3W6QqQCl24Qk18pC-__zua0VaaLG" alt="Kabir Deshmukh" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant shrink-0" data-stitch-original-src="3ecd626cbde4caa3===../../images/creator_kabir.jpg">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Kabir Deshmukh</h2>
+                      <span class="material-symbols-outlined text-light-primary shrink-0" style="font-size: 16px;" title="Verified creator">verified</span>
+                    </div>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">@kabirfit · Pune</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Barter + Paid</span>
+              </header>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Home workouts, clean nutrition labels, and endurance gear testing across Marathi &amp; Hindi audiences.</p>
+              <div class="grid grid-cols-3 gap-2 p-2.5 rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Followers</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">2.1L</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Eng. rate</p><p class="font-mono text-mono-sm text-success tabular-nums">3.9%</p></div>
+                <div><p class="font-label text-label-sm text-light-on-surface-variant">Reel rate</p><p class="font-mono text-mono-sm text-light-on-surface tabular-nums">₹15,000</p></div>
+              </div>
+            </div>
+            <footer class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined" style="font-size: 15px;" aria-hidden="true">photo_camera</span>Instagram</span>
+              <button type="button" onclick="openInviteModal(&#39;Kabir Deshmukh&#39;, &#39;₹15,000&#39;, this)" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Send request</button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Send Collaboration Request Modal -->
+  <div id="invite-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded w-full max-w-md p-gutter-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 id="invite-title" class="font-headline text-headline-md text-light-on-surface">Send collaboration request</h2>
+        <button type="button" onclick="closeInviteModal()" aria-label="Close" class="p-1 text-light-outline hover:text-light-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); confirmInvite();" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-light-on-surface">Select campaign</span>
+          <select class="px-3 py-2 rounded-sm border border-light-outline-variant text-body-md bg-light-surface-container-lowest">
+            <option>Monsoon Scalp Serum Reels</option>
+            <option>Winter Lip Balm Gifting</option>
+            <option>Bengaluru Pop-Up Store Visit</option>
+          </select>
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-light-on-surface">Offer type</span>
+            <select class="px-3 py-2 rounded-sm border border-light-outline-variant text-body-md bg-light-surface-container-lowest">
+              <option>Paid</option>
+              <option>Barter</option>
+              <option>Paid + Barter</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-light-on-surface">Proposed fee (₹)</span>
+            <input id="invite-rate" type="text" class="px-3 py-2 rounded-sm border border-light-outline-variant font-mono text-mono-sm bg-light-surface-container-lowest">
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-light-outline-variant">
+          <button type="button" onclick="closeInviteModal()" class="px-3.5 py-2 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-lg">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">Send invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Compare Creators Modal -->
+  <div id="compare-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded w-full max-w-2xl p-gutter-lg flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Compare creators</h2>
+        <button type="button" onclick="closeCompareModal()" aria-label="Close" class="p-1 text-light-outline hover:text-light-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+        </button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <tr>
+              <th class="px-3 py-2 font-label text-label-sm text-light-on-surface-variant">Metric</th>
+              <th class="px-3 py-2 font-title text-title-md text-light-on-surface">Ananya Verma</th>
+              <th class="px-3 py-2 font-title text-title-md text-light-on-surface">Meera Nair</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+            <tr><td class="px-3 py-2 text-light-on-surface-variant">City &amp; Niche</td><td class="px-3 py-2">Mumbai · Fashion</td><td class="px-3 py-2">Kochi · Skincare</td></tr>
+            <tr><td class="px-3 py-2 text-light-on-surface-variant">Followers</td><td class="px-3 py-2 font-mono">1.4L</td><td class="px-3 py-2 font-mono">86K</td></tr>
+            <tr><td class="px-3 py-2 text-light-on-surface-variant">Engagement Rate</td><td class="px-3 py-2 font-mono text-success">4.8%</td><td class="px-3 py-2 font-mono text-success">5.4%</td></tr>
+            <tr><td class="px-3 py-2 text-light-on-surface-variant">Reel Rate</td><td class="px-3 py-2 font-mono">₹12,000</td><td class="px-3 py-2 font-mono">₹7,500</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="closeCompareModal()" class="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg">Close comparison</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeInviteBtn = null;
+
+    function filterCreators() {
+      const q = document.getElementById('creator-search').value.toLowerCase();
+      const niche = document.getElementById('niche-filter').value;
+      const platform = document.getElementById('platform-filter').value;
+      const collab = document.getElementById('collab-filter').value;
+      let visible = 0;
+
+      document.querySelectorAll('.creator-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const show = (!q || text.includes(q)) &&
+          (niche === 'all' || card.dataset.niche === niche) &&
+          (platform === 'all' || card.dataset.platform === platform) &&
+          (collab === 'all' || card.dataset.collab === collab);
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+
+      document.getElementById('result-count').textContent = `Showing ${visible} verified Indian creator${visible === 1 ? '' : 's'}`;
+    }
+
+    function openInviteModal(name, rate, btn) {
+      activeInviteBtn = btn;
+      document.getElementById('invite-title').textContent = `Invite ${name}`;
+      document.getElementById('invite-rate').value = rate;
+      document.getElementById('invite-modal').classList.remove('hidden');
+    }
+    function closeInviteModal() { document.getElementById('invite-modal').classList.add('hidden'); }
+    function confirmInvite() {
+      if (activeInviteBtn) {
+        activeInviteBtn.textContent = 'Request sent';
+        activeInviteBtn.disabled = true;
+        activeInviteBtn.className = 'px-3 py-1.5 rounded-sm bg-success-container text-on-success-container font-label text-label-lg cursor-default';
+      }
+      closeInviteModal();
+    }
+
+    function openCompareModal() { document.getElementById('compare-modal').classList.remove('hidden'); }
+    function closeCompareModal() { document.getElementById('compare-modal').classList.add('hidden'); }
+  </script>
+
+
+</body></html>

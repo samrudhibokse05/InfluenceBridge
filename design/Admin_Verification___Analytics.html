@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Verification &amp; Analytics — InfluenceBridge</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="49ba3aa7776d0d31===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#BA0035',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDEC',
+        'light-on-secondary-container': '#920028',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE7',
+        'light-on-tertiary-container': '#802A00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB3B6',
+        'dark-on-secondary': '#68001A',
+        'dark-secondary-container': '#920028',
+        'dark-on-secondary-container': '#FFDCDC',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Azeret Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;600&amp;family=Fraunces:opsz,wght@9..144,600&amp;family=Geologica:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Left Sidebar Shell (240px) — Admin Role -->
+    <aside class="w-full lg:w-60 shrink-0 bg-light-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">
+      <div>
+        <div class="h-16 px-gutter-md flex items-center gap-2.5 border-b border-light-outline-variant">
+          <span class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">hub</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">InfluenceBridge</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-sm flex lg:flex-col gap-1 overflow-x-auto">
+          <button type="button" onclick="switchAdminTab(&#39;queue&#39;, this)" class="admin-nav-btn flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg whitespace-nowrap text-left">
+            <span class="inline-flex items-center gap-2.5">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">verified_user</span>
+              <span data-design-text-token="label-lg">Verification queue</span>
+            </span>
+            <span id="queue-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] px-1.5 py-0.5 rounded-sm bg-light-secondary text-light-on-secondary font-mono text-label-sm tabular-nums">4</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;users&#39;, this)" class="admin-nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Users directory</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;campaigns&#39;, this)" class="admin-nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Campaign monitor</span>
+          </button>
+          <button type="button" onclick="switchAdminTab(&#39;analytics&#39;, this)" class="admin-nav-btn flex items-center gap-2.5 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap text-left transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Platform analytics</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex p-gutter-md border-t border-light-outline-variant items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Raghavendra Rao</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Platform Admin</p>
+        </div>
+        <a href="../auth-login/LoginAndRolePortal.html" title="Sign out" aria-label="Sign out" class="p-1.5 rounded-sm border border-light-outline-variant text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface">
+          <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-gutter-md lg:px-gutter-lg bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-3">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface truncate">Admin console</h1>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant whitespace-nowrap shrink-0">
+          India Ops · Live
+        </span>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 4 Platform KPIs -->
+        <section aria-label="Platform analytics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Registered businesses</span>
+              <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">storefront</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">184</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">+14 this week</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Verified creators</span>
+              <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">verified</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span id="kpi-verified" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">612</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Across 18 cities</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Active campaigns</span>
+              <span class="material-symbols-outlined text-light-primary" style="font-size: 18px;" aria-hidden="true">campaign</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">47</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">62% Paid · 38% Barter</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col justify-between gap-2">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Request acceptance</span>
+              <span class="material-symbols-outlined text-success" style="font-size: 18px;" aria-hidden="true">check_circle</span>
+            </header>
+            <div class="flex items-baseline gap-2">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">71.4%</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">Healthy liquidity</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Panel 1: Verification Queue -->
+        <section id="panel-queue" class="admin-panel flex flex-col gap-3">
+          <div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Pending verification queue</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Review GST/business registration or creator social handles before granting verified status.</p>
+          </div>
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Applicant</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Role</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Proof / Handle</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Submitted</th>
+                  <th scope="col" class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3"><p class="font-body text-body-md text-light-on-surface font-semibold">Zestful Millet Snacks</p><p class="font-body text-body-sm text-light-on-surface-variant">Hyderabad · FMCG</p></td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm">Business</span></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface">GSTIN: 36AABCU9603R1ZM</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">2 hours ago</td>
+                  <td class="px-4 py-3 text-right admin-actions"><div class="inline-flex items-center gap-2"><button type="button" onclick="verifyRow(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-error-container hover:text-light-on-error-container whitespace-nowrap">Reject</button><button type="button" onclick="verifyRow(this, &#39;verified&#39;)" class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap">Verify account</button></div></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3"><p class="font-body text-body-md text-light-on-surface font-semibold">Devika Krishnan</p><p class="font-body text-body-sm text-light-on-surface-variant">Chennai · Home Decor</p></td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Influencer</span></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface">@devika.spaces · 68K IG</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">5 hours ago</td>
+                  <td class="px-4 py-3 text-right admin-actions"><div class="inline-flex items-center gap-2"><button type="button" onclick="verifyRow(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-error-container hover:text-light-on-error-container whitespace-nowrap">Reject</button><button type="button" onclick="verifyRow(this, &#39;verified&#39;)" class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap">Verify account</button></div></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3"><p class="font-body text-body-md text-light-on-surface font-semibold">Arjun Malhotra</p><p class="font-body text-body-sm text-light-on-surface-variant">Chandigarh · Auto &amp; EV</p></td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Influencer</span></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface">@arjundrives · 1.1L YT</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Yesterday</td>
+                  <td class="px-4 py-3 text-right admin-actions"><div class="inline-flex items-center gap-2"><button type="button" onclick="verifyRow(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-error-container hover:text-light-on-error-container whitespace-nowrap">Reject</button><button type="button" onclick="verifyRow(this, &#39;verified&#39;)" class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap">Verify account</button></div></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-4 py-3"><p class="font-body text-body-md text-light-on-surface font-semibold">Nook &amp; Loom Studio</p><p class="font-body text-body-sm text-light-on-surface-variant">Jaipur · Handloom</p></td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded-sm bg-light-surface-container text-light-primary border border-light-outline-variant font-label text-label-sm">Business</span></td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface">Udyam-RJ-17-0048219</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant">Yesterday</td>
+                  <td class="px-4 py-3 text-right admin-actions"><div class="inline-flex items-center gap-2"><button type="button" onclick="verifyRow(this, &#39;rejected&#39;)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-sm hover:bg-light-error-container hover:text-light-on-error-container whitespace-nowrap">Reject</button><button type="button" onclick="verifyRow(this, &#39;verified&#39;)" class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap">Verify account</button></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 2: Users Directory -->
+        <section id="panel-users" class="admin-panel hidden flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-on-surface">Users directory</h2>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">User</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Role</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">City</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+                <tr><td class="px-4 py-3 font-semibold">Kalaari Botanicals</td><td class="px-4 py-3">Business</td><td class="px-4 py-3">Bengaluru</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Active</span></td><td class="px-4 py-3 text-right"><button type="button" onclick="toggleUserStatus(this)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant font-label text-label-sm">Suspend</button></td></tr>
+                <tr><td class="px-4 py-3 font-semibold">Ananya Verma (@ananyastyles)</td><td class="px-4 py-3">Influencer</td><td class="px-4 py-3">Mumbai</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Active</span></td><td class="px-4 py-3 text-right"><button type="button" onclick="toggleUserStatus(this)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant font-label text-label-sm">Suspend</button></td></tr>
+                <tr><td class="px-4 py-3 font-semibold">Rohan Kulkarni (@rohanunboxes)</td><td class="px-4 py-3">Influencer</td><td class="px-4 py-3">Bengaluru</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Active</span></td><td class="px-4 py-3 text-right"><button type="button" onclick="toggleUserStatus(this)" class="px-2.5 py-1 rounded-sm border border-light-outline-variant font-label text-label-sm">Suspend</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 3: Campaign Monitor -->
+        <section id="panel-campaigns" class="admin-panel hidden flex flex-col gap-3">
+          <h2 class="font-title text-title-lg text-light-on-surface">Campaign monitor</h2>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Campaign</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Business</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Model</th>
+                  <th class="px-4 py-2.5 font-label text-label-sm text-light-on-surface-variant uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+                <tr><td class="px-4 py-3 font-semibold">Monsoon Scalp Serum Reels</td><td class="px-4 py-3">Kalaari Botanicals</td><td class="px-4 py-3">Paid · ₹64,000</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td></tr>
+                <tr><td class="px-4 py-3 font-semibold">Diwali Ethnic Wear Launch</td><td class="px-4 py-3">FabIndia Studio</td><td class="px-4 py-3">Paid · ₹1,40,000</td><td class="px-4 py-3"><span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Verified</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Panel 4: Platform Analytics -->
+        <section id="panel-analytics" class="admin-panel hidden grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-light-on-surface">Top creator hubs (India)</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Mumbai (31%), Bengaluru (24%), Delhi NCR (19%), Pune (9%), Jaipur (7%).</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-light-on-surface">Collaboration mix</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">62% Paid campaigns (avg ₹16,500) · 38% Barter product gifting campaigns.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let queueCount = 4;
+    function verifyRow(btn, status) {
+      const cell = btn.closest('.admin-actions');
+      if (status === 'verified') {
+        cell.innerHTML = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm"><span class="material-symbols-outlined" style="font-size: 14px;">verified</span> Verified</span>';
+      } else {
+        cell.innerHTML = '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">Rejected</span>';
+      }
+      queueCount = Math.max(0, queueCount - 1);
+      document.getElementById('queue-badge').textContent = queueCount;
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-nav-btn').forEach(b => {
+        b.className = 'admin-nav-btn flex items-center justify-between gap-2 px-3 py-2 rounded-sm border border-transparent text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg whitespace-nowrap text-left transition-colors duration-state-change';
+      });
+      btn.className = 'admin-nav-btn flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg whitespace-nowrap text-left';
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+    }
+
+    function toggleUserStatus(btn) {
+      const row = btn.closest('tr');
+      const isSuspended = btn.textContent.trim() === 'Activate';
+      row.cells[3].innerHTML = isSuspended
+        ? '<span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm">Active</span>'
+        : '<span class="px-2 py-0.5 rounded-sm bg-light-error-container text-light-on-error-container font-label text-label-sm">Suspended</span>';
+      btn.textContent = isSuspended ? 'Suspend' : 'Activate';
+    }
+  </script>
+
+
+</body></html>

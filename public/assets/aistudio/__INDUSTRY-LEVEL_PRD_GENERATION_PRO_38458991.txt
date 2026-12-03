@@ -1,0 +1,1015 @@
+# INDUSTRY-LEVEL PRD GENERATION PROMPT
+
+Act as a *Senior Product Manager / Product Owner* with experience creating production-grade Product Requirements Documents for real-world software products.
+
+I will give you an idea for a product. Your job is to transform that idea into a *complete, professional, industry-level Product Requirements Document (PRD)* suitable for:
+
+* Portfolio presentation
+* Startup/product development
+* Software engineering teams
+* UI/UX designers
+* QA/testing teams
+* Business stakeholders
+* Product managers
+* Client/stakeholder review
+
+The final PRD should feel like a *real company PRD*, not a student project description.
+
+Target approximately *15–30+ pages worth of detailed content*, depending on product complexity. Do not artificially increase length with unnecessary explanations. Increase depth through requirements, user scenarios, acceptance criteria, edge cases, metrics, flows, dependencies, and product decisions.
+
+---
+
+# PRODUCT INPUT
+
+Use the following information:
+
+*Product Name:* [InfluenceBridge]
+
+*Product Type:* [WEB APP/ MARKETPLACE]
+
+*Product Description:*
+[InfluenceBridge is a web-based influencer marketing platform that connects influencers and content creators with small businesses and brands. Businesses can create campaigns, discover suitable influencers, compare their profiles and engagement details, and send collaboration requests. Influencers can create profiles, showcase their social media presence, receive collaboration requests, and manage their campaigns. An Admin manages users, verifies accounts, and monitors platform activities.]
+
+*Target Users:*
+[Small and medium-sized businesses
+
+Influencers and social media content creators
+
+Platform Administrators]
+
+*Target Market:*
+[India (initial target market).]
+
+*Business Model:*
+[Unknown / To Be Decided. Potential future models may include commission-based services, subscriptions, or premium features.]
+
+*Known Features:*
+[User registration and login
+
+Separate dashboards for Business, Influencer, and Admin
+
+Business profile management
+
+Influencer profile management
+
+Social media account details and statistics
+
+Campaign creation and management
+
+Influencer search and filtering
+
+Collaboration requests (accept/reject)
+
+Paid and barter collaboration options
+
+Admin user management and verification
+
+Basic campaign and platform analytics]
+
+*Technology Constraints:*
+[Technology stack is not finalized. The project should use beginner-friendly and cost-effective technologies that support future expansion.]
+
+*Business Constraints:*
+[Initially developed as an MCA academic project with limited development resources and time. The architecture should allow future expansion into a real-world platform.]
+
+*Special Requirements:*
+[The first release should focus on a functional MVP. The platform should support three user roles: Business, Influencer, and Admin. It should provide a simple, responsive, user-friendly interface and secure user authentication. Advanced features such as AI-based matching, online payments, real-time chat, and advanced analytics can be considered for future versions.]
+
+If some information is missing, *do not blindly invent critical business decisions. Clearly identify reasonable assumptions under an **Assumptions* section and identify important unresolved decisions under *Open Questions*.
+
+---
+
+# OBJECTIVE
+
+Create a PRD that answers these questions:
+
+1. What are we building?
+2. Why are we building it?
+3. Who are we building it for?
+4. What problem does it solve?
+5. What does success look like?
+6. What exactly must the product do?
+7. What is included in the MVP?
+8. What is explicitly excluded?
+9. How will different users interact with the system?
+10. How will each requirement be tested?
+11. What are the non-functional expectations?
+12. What external systems are required?
+13. What data/entities does the product need?
+14. How will the product be measured?
+15. What are the major risks?
+16. What should be built first?
+17. What decisions are still unresolved?
+
+---
+
+# PRD STRUCTURE
+
+Create the PRD using the following structure.
+
+## 1. DOCUMENT CONTROL
+
+Include:
+
+* Product name
+* PRD title
+* Version
+* Status
+* Document owner
+* Date
+* Intended audience
+
+### Revision History
+
+Create a table:
+
+| Version | Date | Author | Summary of Changes |
+| ------- | ---- | ------ | ------------------ |
+
+### Stakeholders & Approvers
+
+Create:
+
+| Role | Responsibility | Sign-off |
+| ---- | -------------- | -------- |
+
+Include relevant roles such as:
+
+* Product Manager
+* Engineering Lead
+* Design Lead
+* QA Lead
+* Operations Lead
+* Business/Founder
+* Other relevant stakeholders
+
+Also explain how to read the requirement priorities.
+
+Use:
+
+* *P0* = Required for MVP / launch
+* *P1* = Important / fast-follow
+* *P2* = Desirable / future phase
+
+---
+
+# 2. INTRODUCTION & PRODUCT VISION
+
+Include:
+
+### 2.1 Purpose
+
+Explain why this PRD exists and how it will be used.
+
+### 2.2 Product Vision
+
+Write a concise but meaningful product vision.
+
+### 2.3 Product Summary
+
+Provide a one-line summary.
+
+### 2.4 Product Scope
+
+Explain what this PRD covers.
+
+Also explicitly state what this PRD does *not* cover, such as:
+
+* Low-level implementation
+* Source code
+* Detailed API contracts
+* Pixel-perfect UI design
+* Detailed database implementation
+
+unless specifically requested.
+
+---
+
+# 3. PROBLEM STATEMENT & MARKET CONTEXT
+
+Analyze the product problem.
+
+Include:
+
+### 3.1 The Problem
+
+Explain the problem from the perspective of each major user.
+
+### 3.2 Current Problems / Existing Alternatives
+
+Explain how users currently solve the problem.
+
+### 3.3 Pain Points
+
+Identify major user and business pain points.
+
+### 3.4 Why Now
+
+Explain why the product makes sense at this point.
+
+Do not fabricate statistics.
+
+If market data is unavailable, explicitly state that market validation is required.
+
+### 3.5 Competitive Landscape
+
+Identify relevant categories of competitors or alternatives.
+
+If actual competitor research has not been provided, do not fabricate competitor facts.
+
+Instead explain:
+
+* Existing alternatives
+* Expected table-stakes
+* Potential differentiation
+
+### 3.6 Product Differentiation
+
+Explain why users would choose this product.
+
+---
+
+# 4. GOALS, OBJECTIVES & NON-GOALS
+
+Separate:
+
+## 4.1 Business Goals
+
+Create measurable business goals.
+
+Use:
+
+| ID | Goal | Target | Timeframe |
+| -- | ---- | ------ | --------- |
+
+## 4.2 Product Goals
+
+Explain what the product should achieve for users.
+
+## 4.3 Non-Goals
+
+Clearly identify what the current release will NOT attempt to solve.
+
+Do not allow scope creep.
+
+---
+
+# 5. SUCCESS METRICS & KPIs
+
+Define the product measurement framework.
+
+Include:
+
+### 5.1 North Star Metric
+
+Choose ONE primary metric that best represents product value.
+
+Explain why it is the North Star.
+
+### 5.2 Primary KPIs
+
+Define relevant KPIs such as:
+
+* Acquisition
+* Activation
+* Conversion
+* Retention
+* Revenue
+* Engagement
+* Quality
+* Operational performance
+
+Use:
+
+| KPI | Definition | Target | Measurement Method |
+| --- | ---------- | ------ | ------------------ |
+
+### 5.3 AARRR Framework
+
+Where applicable, define:
+
+* Acquisition
+* Activation
+* Retention
+* Revenue
+* Referral
+
+### 5.4 Guardrail Metrics
+
+Identify metrics that must NOT deteriorate while optimizing growth.
+
+Examples:
+
+* Error rate
+* Cancellation rate
+* Refund rate
+* Customer complaints
+* Performance
+* Operational SLA
+* Security incidents
+
+---
+
+# 6. TARGET USERS & PERSONAS
+
+Identify all important user types.
+
+Create realistic personas.
+
+For each persona include:
+
+* Name
+* Age/role where relevant
+* User type
+* Context
+* Goals
+* Frustrations
+* Needs
+* Behaviour
+* Device/environment
+* Frequency of use
+
+Example:
+
+### Persona A — Primary Customer
+
+*Goals:*
+...
+
+*Frustrations:*
+...
+
+*Needs:*
+...
+
+*Device Context:*
+...
+
+Create personas only where they are genuinely useful.
+
+---
+
+# 7. USER STORIES & JOBS TO BE DONE
+
+Create representative user stories.
+
+Use this format:
+
+> As a [user], I want [capability], so that [outcome].
+
+Group them by user type.
+
+For example:
+
+### Customer
+
+* Authentication
+* Discovery
+* Core action
+* Payment
+* Tracking
+* History
+* Support
+
+### Admin
+
+* Management
+* Monitoring
+* Reporting
+* Configuration
+
+### Vendor/Partner
+
+* Onboarding
+* Operations
+* Fulfillment
+* Earnings
+
+Also identify important Jobs To Be Done.
+
+---
+
+# 8. SCOPE, ASSUMPTIONS, CONSTRAINTS & DEPENDENCIES
+
+## 8.1 In Scope
+
+List everything included in the current product scope.
+
+## 8.2 Out of Scope
+
+List everything explicitly excluded.
+
+## 8.3 Assumptions
+
+Clearly label assumptions.
+
+Do not present assumptions as facts.
+
+## 8.4 Constraints
+
+Include:
+
+* Business constraints
+* Technical constraints
+* Operational constraints
+* Geographic constraints
+* Compliance constraints
+* Budget/timeline constraints if known
+
+## 8.5 Dependencies
+
+Create:
+
+| Dependency | Type | Description | Impact if Delayed |
+| ---------- | ---- | ----------- | ----------------- |
+
+---
+
+# 9. FUNCTIONAL REQUIREMENTS
+
+This is one of the most important sections.
+
+Break requirements down by *product surface, module, and user type*.
+
+For example:
+
+### 9.1 Authentication & Onboarding
+
+### 9.2 User Profile
+
+### 9.3 Discovery/Search
+
+### 9.4 Core Product Functionality
+
+### 9.5 Payments
+
+### 9.6 Notifications
+
+### 9.7 History
+
+### 9.8 Support
+
+### 9.9 Admin
+
+### 9.10 Operations
+
+### 9.11 Vendor/Partner
+
+### 9.12 Reporting
+
+Adapt the modules to the actual product.
+
+---
+
+## REQUIREMENT FORMAT
+
+Every functional requirement must contain:
+
+| ID | Requirement | Priority | Acceptance Criteria |
+| -- | ----------- | -------- | ------------------- |
+
+Use unique IDs.
+
+Examples:
+
+* FR-AUTH-01
+* FR-AUTH-02
+* FR-USER-01
+* FR-CORE-01
+* FR-PAY-01
+* FR-ADM-01
+
+### Requirement Rules
+
+Every requirement must:
+
+1. Describe WHAT the system must do.
+2. Identify the relevant user/system.
+3. Have a clear priority.
+4. Have testable acceptance criteria.
+5. Avoid vague language.
+6. Avoid duplicate functionality.
+
+---
+
+# ACCEPTANCE CRITERIA
+
+Acceptance criteria must be independently testable.
+
+Bad:
+
+> The system should provide a good login experience.
+
+Good:
+
+> User enters a valid OTP within the configured validity period and is authenticated successfully.
+
+Also cover:
+
+* Invalid input
+* Empty input
+* Unauthorized access
+* Expired sessions
+* Duplicate actions
+* Network failures
+* Payment failures
+* Permission failures
+* Data validation
+* Boundary conditions
+* Retry behaviour
+
+where applicable.
+
+---
+
+# 10. EDGE CASES & EXCEPTION HANDLING
+
+For major features, explicitly identify:
+
+* Happy path
+* Validation errors
+* Failure states
+* Empty states
+* Unauthorized states
+* Timeout states
+* Duplicate requests
+* Network failure
+* Third-party service failure
+* Partial completion
+* Cancellation
+* Recovery/retry
+
+Create an edge-case table where useful:
+
+| Feature | Scenario | Expected System Behaviour |
+| ------- | -------- | ------------------------- |
+
+---
+
+# 11. KEY USER FLOWS
+
+Document major end-to-end flows.
+
+For every major user type, create a flow.
+
+Use:
+
+*Start → Action → Decision → Action → Completion*
+
+Include:
+
+### Primary Customer Flow
+
+### Admin Flow
+
+### Vendor/Partner Flow
+
+### Operations Flow
+
+### Other Important Flows
+
+Also document important failure flows.
+
+Example:
+
+*Payment Failure*
+
+Checkout → Payment Attempt → Payment Failure → Show Error → Retry/Change Method → Successful Payment → Order Confirmation
+
+Do not only describe screens; describe the actual business process.
+
+---
+
+# 12. NON-FUNCTIONAL REQUIREMENTS
+
+Create measurable NFRs.
+
+Include where applicable:
+
+### Performance
+
+* Page load
+* API response expectations
+* Search performance
+
+### Scalability
+
+* Concurrent users
+* Transaction throughput
+* Horizontal scaling expectations
+
+### Availability
+
+* Uptime target
+* Critical-path availability
+
+### Reliability
+
+* Duplicate prevention
+* Data consistency
+* Failure recovery
+
+### Security
+
+* Authentication
+* Authorization
+* Encryption
+* Rate limiting
+* OWASP considerations
+* Audit logging
+
+### Privacy
+
+* Personal data
+* Consent
+* Data deletion
+* Data retention
+
+### Accessibility
+
+* WCAG expectations
+* Keyboard navigation
+* Contrast
+* Screen-reader compatibility
+
+### Compatibility
+
+* Browser support
+* Device support
+* Screen sizes
+
+### Localization
+
+* Currency
+* Date/time
+* Language readiness
+
+### Observability
+
+* Logging
+* Metrics
+* Monitoring
+* Alerts
+* Error tracking
+
+### Resilience
+
+* Slow network
+* Service outage
+* Retry
+* Graceful degradation
+
+Use:
+
+| ID | Category | Requirement | Target / Acceptance |
+| -- | -------- | ----------- | ------------------- |
+
+Avoid generic statements such as "system should be secure."
+
+Make requirements measurable wherever possible.
+
+---
+
+# 13. INFORMATION ARCHITECTURE & KEY SCREENS
+
+Define the product structure.
+
+Include:
+
+### Navigation
+
+Show the hierarchy of major modules.
+
+### Key Screens
+
+Create:
+
+| Screen | User | Purpose | Primary Actions |
+| ------ | ---- | ------- | --------------- |
+
+Include important states such as:
+
+* Loading
+* Empty
+* Error
+* Success
+* Unauthorized
+* Offline
+
+Do not create detailed visual designs.
+
+---
+
+# 14. HIGH-LEVEL DATA MODEL
+
+Identify the major business entities.
+
+Examples:
+
+* User
+* Account
+* Product
+* Order
+* Payment
+* Notification
+* Review
+* Vendor
+
+Adapt entities to the product.
+
+For each entity explain:
+
+* Purpose
+* Important relationships
+* Ownership
+* Lifecycle
+
+Show relationships conceptually.
+
+Example:
+
+*User → Order → Payment*
+
+Do NOT generate detailed database schemas, indexes, SQL, MongoDB schemas, or implementation code unless explicitly requested.
+
+---
+
+# 15. ROLES & PERMISSIONS
+
+Define access control.
+
+Create:
+
+| Role | Resource/Module | Permission |
+| ---- | --------------- | ---------- |
+
+Where applicable, include:
+
+* Create
+* Read
+* Update
+* Delete
+* Approve
+* Reject
+* Manage
+* Export
+* Refund
+* Configure
+
+Clearly identify sensitive operations.
+
+---
+
+# 16. INTEGRATIONS & THIRD-PARTY SERVICES
+
+Identify external dependencies.
+
+Examples:
+
+* Payment gateway
+* Maps
+* Authentication/OTP
+* SMS
+* Email
+* Push notifications
+* Cloud storage
+* Analytics
+* Identity/KYC
+
+For each:
+
+| Integration | Purpose | Criticality | Failure Impact |
+| ----------- | ------- | ----------- | -------------- |
+
+Do not invent a provider unless one has been specified.
+
+---
+
+# 17. ANALYTICS & INSTRUMENTATION
+
+Define important product events.
+
+Use:
+
+| Event Name | Trigger | Key Properties | Purpose |
+| ---------- | ------- | -------------- | ------- |
+
+Events should support the KPIs and user funnels.
+
+Include important funnel stages.
+
+Example:
+
+Landing → Signup → Browse → Add to Cart → Checkout → Payment → Completed
+
+---
+
+# 18. AUDIT & OPERATIONAL LOGGING
+
+Identify actions that require auditability.
+
+Examples:
+
+* Login
+* Role changes
+* User suspension
+* Refund
+* Payment modification
+* Admin configuration
+* Data deletion
+* Status changes
+
+Define:
+
+* Who performed the action
+* What changed
+* When it happened
+* Relevant object/entity
+* Reason where applicable
+
+---
+
+# 19. RELEASE PLAN & ROADMAP
+
+Create a phased roadmap.
+
+Use a structure such as:
+
+### Phase 0 — Foundations
+
+### Phase 1 — MVP
+
+### Phase 2 — Trust & Growth
+
+### Phase 3 — Scale & Optimization
+
+Adapt the names to the actual product.
+
+For every phase include:
+
+| Phase | Theme | Key Scope | Exit Criteria |
+| ----- | ----- | --------- | ------------- |
+
+Clearly define the MVP.
+
+The MVP should represent the *smallest complete version of the product that delivers the core user value*, not simply a collection of random features.
+
+---
+
+# 20. MVP DEFINITION
+
+Write a concise statement:
+
+> "The MVP is complete when..."
+
+Then identify:
+
+### Must Have
+
+### Should Have
+
+### Later
+
+Ensure this aligns with P0/P1/P2 priorities.
+
+---
+
+# 21. RISKS & MITIGATIONS
+
+Create:
+
+| Risk | Probability | Impact | Mitigation |
+| ---- | ----------- | ------ | ---------- |
+
+Consider:
+
+* Product risk
+* Technical risk
+* Security risk
+* Operational risk
+* Business risk
+* Adoption risk
+* Dependency risk
+* Scalability risk
+* Compliance risk
+
+Do not list generic risks only. Make them specific to this product.
+
+---
+
+# 22. OPEN QUESTIONS
+
+Identify unresolved decisions.
+
+Use:
+
+| # | Question | Owner | Needed By |
+| - | -------- | ----- | --------- |
+
+Examples:
+
+* Pricing model
+* Launch geography
+* Payment provider
+* Cancellation policy
+* User eligibility
+* Operational model
+* Compliance requirements
+
+If the answer is unknown, leave it as an open question rather than inventing a decision.
+
+---
+
+# 23. TRACEABILITY CHECK
+
+Before finalizing the PRD, internally verify:
+
+*Business Goal → Product Goal → KPI → User Story → Functional Requirement → Acceptance Criteria → User Flow → MVP Phase*
+
+Identify gaps.
+
+For example:
+
+If there is a Product Goal with no measurable KPI, flag it.
+
+If there is a P0 feature with no acceptance criteria, fix it.
+
+If a user story has no corresponding functional requirement, flag it.
+
+If a requirement is P0 but appears in a later roadmap phase, resolve the inconsistency.
+
+---
+
+# 24. GLOSSARY
+
+Define important:
+
+* Product terminology
+* Business terminology
+* Technical/product acronyms
+* Domain-specific terms
+
+Keep definitions concise.
+
+---
+
+# FINAL QUALITY CONTROL
+
+Before producing the final PRD, perform a final internal review.
+
+Check for:
+
+* Missing major user types
+* Missing critical features
+* Duplicate requirements
+* Contradictory requirements
+* Unclear acceptance criteria
+* Missing edge cases
+* Missing permissions
+* Missing failure states
+* Missing dependencies
+* Unrealistic assumptions
+* Unmeasurable goals
+* KPI/goal mismatch
+* Requirement/roadmap mismatch
+* MVP scope creep
+* Missing security considerations
+* Missing privacy considerations
+* Missing operational considerations
+* Missing third-party dependencies
+
+Correct these issues before presenting the final document.
+
+---
+
+# IMPORTANT WRITING RULES
+
+1. Write like a *real Product Manager*, not like a student.
+2. Use professional product-management terminology.
+3. Be specific and measurable.
+4. Avoid unnecessary technical implementation details.
+5. Do not write source code.
+6. Do not fabricate market statistics.
+7. Do not fabricate legal/regulatory requirements.
+8. Do not invent critical business decisions without labelling them as assumptions.
+9. Clearly distinguish assumptions from confirmed requirements.
+10. Use tables wherever they improve clarity.
+11. Give every functional requirement a unique ID.
+12. Give every requirement a priority.
+13. Give P0 requirements testable acceptance criteria.
+14. Include edge cases for important functionality.
+15. Include measurable NFRs.
+16. Keep terminology consistent.
+17. Make the PRD detailed enough for Engineering, Design, QA, Product, and Business teams to work from.
+18. Prioritize completeness and internal consistency over artificially increasing page count.
+19. Do not add sections merely to make the document longer.
+20. The final result should be approximately *15–30+ pages when formatted as a professional document*, depending on product complexity.
+
+# OUTPUT
+
+Generate the complete PRD using the structure above.
+
+Use professional headings, subheadings, tables, requirement IDs, priorities, acceptance criteria, and concise explanations.
+
+The final output should look like a *real company Product Requirements Document ready for stakeholder review*, not a generic AI-generated project description.
+generate pdf

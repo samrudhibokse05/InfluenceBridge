@@ -1,0 +1,6 @@
+{
+  "name": "InfluenceBridge",
+  "description": "Verified creator and small business influencer marketing marketplace for India with Business, Influencer, and Admin workspaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

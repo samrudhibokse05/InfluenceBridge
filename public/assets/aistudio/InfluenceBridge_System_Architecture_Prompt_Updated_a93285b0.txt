@@ -1,0 +1,552 @@
+Based on the *PRD and all project context available in this conversation, design a **production-grade, industry-level System Architecture Diagram for InfluenceBridge**, using the actual product type and requirements stated in the PRD.
+
+Do not ask me to repeat information that is already available in the PRD or conversation. First analyze the PRD and derive the architecture from the actual product requirements.
+
+## Project-Specific Architecture Guidance — InfluenceBridge
+
+The product is InfluenceBridge, an influencer marketing web platform connecting businesses/brands with influencers/content creators. The known user roles are Business, Influencer, and Admin. Known product capabilities include registration/login, role-specific dashboards, business and influencer profiles, social account details/statistics, campaign creation and management, influencer discovery/search/filtering, collaboration requests (accept/reject), paid and barter collaborations, admin user management/verification, and basic campaign/platform analytics. Planned or future capabilities may include rule-based influencer matching, real-time messaging, notifications, campaign tracking, and online payments.
+
+Use the PRD as the source of truth. The list above is context, not permission to invent additional product capabilities. Clearly label each item as confirmed, assumed, optional, future-phase, or not applicable where needed.
+
+Important constraints:
+- Do not assume that InfluenceBridge has organization creation, tenant invitations, tenant-level administrators, SaaS subscriptions, trials, plan upgrades, or subscription billing. The business model is undecided.
+- Distinguish payments for paid influencer collaborations from a subscription fee for using the InfluenceBridge platform. Only the former is in the known product scope; do not design SaaS subscription billing as a confirmed feature.
+- The known Admin role is the platform's administrative role. Do not invent a separate Tenant Admin or Super Admin unless the PRD explicitly requires it.
+- Evaluate whether multi-tenancy is genuinely required. If separate businesses need data isolation, explain the simplest suitable approach and its boundary. Do not add tenant/organization entities or tenant onboarding flows unless supported by the PRD. If a multi-tenant SaaS model is not justified, explicitly say so and show a simpler marketplace architecture instead.
+- Prefer a modular monolith for the initial architecture unless the PRD demonstrates a concrete need for independently deployed services. Do not add Kubernetes, a message broker, multiple databases, or microservices merely to make the diagram look enterprise-grade.
+- Treat integrations whose providers are undecided (such as payment, email, cloud storage, or social platform APIs) as provider-neutral integration points. Do not invent vendor names, API availability, or credentials.
+- Separate what is intended for the full product from what can realistically be implemented in the initial academic/MVP version. Mark unimplemented or future capabilities clearly; never depict a planned integration as already operational.
+- Where the PRD is silent, record an assumption or open question rather than silently making a product decision.
+
+
+Think and design this as a *Senior SaaS Solution Architect / System Architect* designing a real-world production system that needs to be secure, scalable, maintainable, observable, and deployable.
+
+## Architecture Requirements
+
+### 1. SaaS Architecture
+
+InfluenceBridge-specific rule: First verify from the PRD whether a true multi-tenant SaaS model is required. Do not assume it. If tenant isolation is applicable, define exactly what constitutes a tenant (for example, a business account only if the PRD supports that concept), what data is isolated, and how cross-business access is prevented. If the product is better represented as a multi-role marketplace with shared platform data, state that and do not add tenant infrastructure unnecessarily.
+
+First determine from the PRD whether this product requires a multi-tenant SaaS architecture or is better represented as a multi-role influencer-marketing marketplace. Do not force a multi-tenant model.
+
+Clearly identify:
+
+* Tenants / Organizations
+* Tenant isolation strategy
+* User identity
+* Roles and permissions
+* Tenant-aware API requests
+* Tenant-aware database access
+* Subscription / plan management if applicable
+* Tenant-level configuration
+* Tenant-level data isolation
+
+Determine the most appropriate multi-tenancy model based on the PRD:
+
+* Shared database / shared schema
+* Shared database / separate schemas
+* Separate database per tenant
+* Hybrid approach
+
+Do not assume one model automatically. Choose based on the project's requirements, expected scale, security, and cost.
+
+---
+
+### 2. SaaS User Flow
+
+InfluenceBridge-specific rule: Show the actual Business, Influencer, and Admin registration/login and authorization flows. Include organization/tenant creation, invitations, onboarding, or subscriptions only if they are explicitly supported by the PRD. Do not invent a tenant signup step.
+
+Show the actual product lifecycle derived from the PRD. For InfluenceBridge, consider:
+
+Business / Influencer / Admin
+→ Registration / Login
+→ Authentication
+→ Role-Based Authorization
+→ Relevant Dashboard
+→ Campaign / Discovery / Collaboration Operations
+→ Data Layer
+
+Add an Organization / Tenant step only if the PRD explicitly supports it.
+
+If the PRD contains onboarding, invitations, organization creation, subscriptions, billing, trials, or plan upgrades, include those flows.
+
+---
+
+### 3. Client Layer
+
+Identify all client applications required by the PRD, such as:
+
+* SaaS Web Application
+* Mobile Application
+* Admin Portal
+* Super Admin Portal
+* Customer / Organization Portal
+* Internal Operations Portal
+* Public API Clients
+
+Show how clients communicate with the backend.
+
+---
+
+### 4. Edge Layer
+
+Design the production entry point for the SaaS platform.
+
+Consider:
+
+* DNS
+* CDN
+* WAF
+* Load Balancer
+* API Gateway
+* Rate Limiting
+* TLS termination
+
+Only include components that are justified by the application's scale and requirements.
+
+---
+
+### 5. Identity and Access Management
+
+InfluenceBridge-specific rule: Model the known roles as Business, Influencer, and Admin. Show role-based authorization for their respective dashboards and actions. Do not add Tenant Admin, Super Admin, SSO, OAuth, or MFA as confirmed capabilities unless the PRD specifies them; otherwise label them optional/future or not applicable.
+
+Design a secure identity architecture.
+
+Include appropriate mechanisms for:
+
+* Authentication
+* Authorization
+* Role-Based Access Control
+* Tenant-Based Access Control
+* JWT / Session Management
+* Access Tokens
+* Refresh Tokens
+* OAuth / SSO if applicable
+* MFA if applicable
+* User invitations
+* Password reset
+* Email verification
+
+Ensure that every protected request can be associated with the correct identity and role. Add a tenant context only if the PRD's approved data model requires one:
+
+*User → Role → Permissions* (and *Tenant* only when applicable).
+
+---
+
+### 6. Application Architecture
+
+InfluenceBridge-specific rule: Derive modules from the PRD, such as Authentication/User Management, Business Profiles, Influencer Profiles/Social Accounts, Campaign Management, Influencer Discovery/Matching, Collaboration Requests, Messaging/Notifications (if in scope), Payments for paid collaborations (if in scope), Analytics, and Platform Administration. Do not create a separate subscription/billing domain unless the PRD later confirms a platform subscription model.
+
+Derive the application's major business domains from the PRD.
+
+Do not invent unnecessary modules.
+
+Organize the backend into appropriate domain boundaries.
+
+Depending on the PRD, these may include:
+
+* User Management
+* Tenant / Organization Management
+* Authentication
+* Subscription / Billing
+* Core Business Domain
+* Notifications
+* Reporting
+* Search
+* File Management
+* Audit
+* Administration
+* Integration Management
+
+Use the actual domains discovered from the PRD.
+
+If the application is better suited to a *modular monolith*, use a modular monolith.
+
+If independent services are justified, identify the services that should be separated.
+
+Do not force microservices merely because this is a SaaS application.
+
+---
+
+### 7. Core Business Data Flow
+
+Identify the *3–5 most important workflows from the PRD*.
+
+For each workflow, show:
+
+User
+→ Client
+→ API
+→ Authentication / Authorization
+→ Business Module
+→ Database / External Service
+→ Response / Event
+
+Clearly distinguish synchronous and asynchronous operations.
+
+---
+
+### 8. Database Architecture
+
+InfluenceBridge-specific rule: Derive collections/entities from the PRD, such as User, BusinessProfile, InfluencerProfile, SocialAccount, Campaign, CollaborationRequest, Conversation/Message, Payment, Notification, Report/Review, and AdminAuditLog only where required. Distinguish platform-wide records from business- or influencer-owned records. Explain ownership and access checks. Add tenant_id or organization_id only if a tenant model is justified by the PRD.
+
+Design the data architecture around the SaaS model.
+
+Identify:
+
+* Primary database
+* Tenant data
+* Shared platform data
+* Cache
+* Search index if required
+* Object storage if required
+* Analytics / reporting storage if required
+
+Clearly distinguish platform-wide data from business-owned and influencer-owned data. If a tenant model is justified, show how tenant isolation is enforced. Otherwise, show record ownership and role-based access checks that prevent unauthorized cross-business or cross-user access.
+
+---
+
+### 9. Caching
+
+Determine where caching provides meaningful value.
+
+Possible uses:
+
+* Session / token data
+* Tenant configuration
+* Frequently accessed records
+* API responses
+* Rate limiting
+* Temporary data
+* Distributed locks
+
+Do not add caching everywhere.
+
+---
+
+### 10. Asynchronous Architecture
+
+Determine which operations should be asynchronous.
+
+If justified, include:
+
+* Message Broker
+* Event Bus
+* Queue
+* Background Workers
+* Scheduled Jobs
+* Dead Letter Queue
+
+Possible events may include:
+
+* UserCreated
+* TenantCreated
+* SubscriptionChanged
+* PaymentCompleted
+* BusinessEntityCreated
+* NotificationRequested
+
+Derive actual events from the PRD.
+
+Use:
+
+*Solid arrows = synchronous communication*
+
+*Dashed arrows = asynchronous communication*
+
+---
+
+### 11. SaaS Billing and Subscription
+
+InfluenceBridge-specific rule: The platform business model is currently undecided. Do not show SaaS plans, trials, recurring subscription billing, upgrades/downgrades, or tenant entitlements as confirmed functionality. If paid influencer collaborations are in scope, represent only the collaboration payment flow (Business → payment provider → verified payment result → collaboration/payment record) and clearly distinguish it from platform subscription billing. If payment details are not finalized, show a provider-neutral placeholder or mark the integration as future/undecided.
+
+Only design SaaS subscription billing if the PRD explicitly confirms paid platform plans, trials, or subscriptions. If it does not, mark SaaS subscription billing as Not Applicable or Open Question. Do not confuse it with payments for paid influencer collaborations, which are a separate business workflow. For collaboration payments, show only the applicable payment initiation, provider confirmation/webhook, and payment record flow; the backend must verify payment status.
+
+---
+
+### 12. External Integrations
+
+Identify all third-party integrations from the PRD.
+
+Examples:
+
+* Payment Provider
+* Email Provider
+* SMS Provider
+* Push Notification Provider
+* Maps API
+* AI API
+* OAuth / SSO Provider
+* Cloud Storage
+* Analytics Platform
+
+Clearly separate external systems from internal SaaS components.
+
+---
+
+### 13. Security Architecture
+
+Design production-grade SaaS security.
+
+Consider:
+
+* TLS
+* WAF
+* Authentication
+* Authorization
+* RBAC
+* Tenant isolation
+* Input validation
+* Rate limiting
+* Secret management
+* Encryption at rest
+* Encryption in transit
+* Secure API communication
+* Audit logs
+* Database access controls
+* Secure webhooks
+* Security monitoring
+
+Explicitly identify the main data-access security boundary: tenant isolation if a tenant model is justified; otherwise, role-based authorization and business/influencer record ownership.
+
+---
+
+### 14. Reliability
+
+Identify potential failure points and design appropriate resilience mechanisms:
+
+* Timeouts
+* Retries
+* Circuit breakers
+* Idempotency
+* Health checks
+* Queue-based buffering
+* Dead-letter queues
+* Database backups
+* Failover
+* Graceful degradation
+
+Do not add these mechanically. Apply them where they solve a real failure scenario.
+
+---
+
+### 15. Scalability
+
+Design the SaaS platform for horizontal scaling.
+
+Consider:
+
+* Stateless application servers
+* Load balancing
+* Horizontal scaling
+* Database scaling
+* Read replicas
+* Caching
+* CDN
+* Asynchronous processing
+* Connection pooling
+* Tenant-aware rate limiting
+
+Identify likely bottlenecks as user count, campaign volume, search traffic, concurrent messaging (if implemented), and overall traffic increase. Discuss tenant count only if a tenant model applies.
+
+---
+
+### 16. Observability
+
+Include:
+
+* Centralized Logs
+* Metrics
+* Distributed Tracing
+* Error Tracking
+* Monitoring
+* Alerting
+* Audit Logs
+
+Where applicable, make observability context-aware (for example, request, user, business account, and tenant identifiers where relevant) so operators can trace problems without exposing private user or business data.
+
+---
+
+### 17. Infrastructure and Deployment
+
+Design a realistic production deployment.
+
+Show:
+
+Internet
+→ CDN / WAF / Load Balancer
+→ Application Runtime
+→ Backend
+→ Data / Messaging Infrastructure
+
+Include appropriate infrastructure such as:
+
+* Containers
+* Kubernetes
+* Serverless
+* Managed Database
+* Object Storage
+* Cache
+* Message Broker
+* Secrets Manager
+
+Choose based on the actual project requirements.
+
+Do not automatically introduce Kubernetes.
+
+---
+
+### 18. Environment Separation
+
+If appropriate, show:
+
+Development
+→ Staging
+→ Production
+
+Also show the CI/CD pipeline:
+
+Developer
+→ Git Repository
+→ CI
+→ Tests
+→ Build
+→ Security Checks
+→ Deployment
+→ Environment
+
+---
+
+### 19. Admin and Platform Operations
+
+InfluenceBridge-specific rule: The known Admin role is the platform Admin responsible for user management, verification, and platform monitoring. Do not invent a separate Tenant Admin or Super Admin. Include tenant-specific administration only if the PRD confirms a tenant model and corresponding permissions.
+
+For InfluenceBridge, show the known platform Admin role and its permissions. Add Tenant Admin or Super Admin roles only if explicitly required by the PRD. Do not infer tenant-level administration from the fact that businesses use the platform.
+
+Include only applicable operations, such as platform user management, account verification, platform monitoring, and audit logs. Add tenant management, subscription management, or tenant usage monitoring only if the PRD confirms those capabilities.
+
+---
+
+### 20. Architecture Evolution
+
+InfluenceBridge-specific rule: Start with the simplest architecture that supports the confirmed marketplace workflows. Prefer a modular monolith and managed infrastructure for the initial version. Show caching, background workers, service extraction, or event-driven architecture only as later evolution options when justified by measured scale or concrete requirements.
+
+Design the initial architecture so it can evolve.
+
+Show an appropriate evolution path such as:
+
+*Phase 1*
+Modular Monolith + Managed Database
+
+↓
+
+*Phase 2*
+Horizontal Scaling + Cache + Async Workers
+
+↓
+
+*Phase 3*
+Extract high-load domains into services
+
+↓
+
+*Phase 4*
+Event-driven architecture where justified
+
+Do not assume that every SaaS application eventually needs dozens of microservices.
+
+---
+
+## InfluenceBridge-Specific Validation Before Drawing
+
+Before generating the diagrams, include a short applicability decision table for:
+- Multi-tenancy / tenant isolation
+- Organization creation and invitations
+- Tenant Admin / Super Admin
+- SaaS subscription and recurring billing
+- Paid collaboration payments
+- Real-time messaging and notifications
+- External social-media APIs
+- Cache, message broker, Kubernetes, and microservices
+
+For each item, mark: Required by PRD / Optional / Future Phase / Not Applicable / Open Question, and give a brief reason. Do not draw an item as part of the confirmed architecture if it is not required by the PRD.
+
+## Diagram Structure
+
+Create a clean enterprise architecture diagram with these major boundaries:
+
+*Users / Clients*
+
+↓
+
+*Edge / Security*
+
+↓
+
+*API / Application Layer*
+
+↓
+
+*Business Domains*
+
+↓
+
+*Data / Messaging*
+
+↓
+
+*External Services*
+
+with:
+
+*Observability + Infrastructure + CI/CD*
+
+shown as supporting architectural layers.
+
+Use clear boundaries for:
+
+* Public systems
+* Internal application systems
+* Tenant data
+* Platform data
+* External systems
+
+---
+
+## Diagram Quality
+
+The final diagram must look like it was designed by a *Senior SaaS Solution Architect*, not generated as a generic software flowchart.
+
+Prioritize:
+
+*Correctness → Security → Tenant Isolation → Simplicity → Scalability → Reliability → Maintainability*
+
+Avoid:
+
+* Random technologies
+* Unnecessary microservices
+* Excessive databases
+* Generic boxes
+* Unlabeled arrows
+* Client-to-database connections
+* Missing tenant boundaries
+* Mixing platform and tenant data without explanation
+* Technology buzzwords without architectural justification
+* Visual clutter
+
+Use standard software architecture notation.
+
+Create:
+
+1. *High-Level SaaS Architecture Diagram*
+2. *Detailed Component Architecture*
+3. *Important Business/Data Flows*
+4. *Multi-Tenant Data Isolation View*
+5. *Architecture Legend*
+6. *Short Architecture Decision Summary*
+
+Title:
+
+*"[PROJECT NAME] — Production-Grade Multi-Tenant SaaS Architecture"*
+
+The architecture must be derived from the *PRD already available in the conversation*, not from generic assumptions.
